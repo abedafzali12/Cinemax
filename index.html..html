@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineMax — Free Movies</title>
+<style>
+:root{--bg:#090b10;--panel:#121722;--muted:#9aa4b5;--red:#e50935;--white:#f7f8fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#090b10eF;position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff12;backdrop-filter:blur(14px)}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--red)}
+nav{display:flex;gap:24px}nav a{color:#d8dce5;text-decoration:none;font-size:14px}nav a:hover{color:white}
+.search{background:#171d29;border:1px solid #30394a;color:white;padding:11px 14px;border-radius:9px;width:min(230px,32vw);outline:none}
+.hero{min-height:440px;padding:72px 6%;display:flex;align-items:center;background:linear-gradient(90deg,#090b10 0%,#090b10e8 42%,#090b1060 100%),linear-gradient(0deg,#090b10 0%,transparent 40%),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-content{max-width:570px}.eyebrow{color:#ff5574;font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(40px,6vw,68px);line-height:.98;margin:14px 0}.hero p{color:#c1c8d4;line-height:1.65;max-width:500px}
+.actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:13px 19px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.primary{background:var(--red);color:white}.secondary{background:#ffffff1c;color:white;border:1px solid #ffffff2c}
+main{padding:28px 5% 70px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:26px 0 16px}.section-head h2{font-size:22px;margin:0}.section-head small{color:var(--muted)}
+.filters{display:flex;gap:9px;overflow:auto;padding:4px 0 18px}.chip{border:1px solid #2a3342;background:#121722;color:#cbd2de;border-radius:30px;padding:9px 15px;white-space:nowrap;cursor:pointer}.chip.active,.chip:hover{background:var(--red);border-color:var(--red);color:white}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}.movie{min-width:0;cursor:pointer}.poster{height:260px;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(135deg,#29364d,#10131b);box-shadow:0 8px 24px #0008;transition:.2s}.poster:hover{transform:translateY(-5px)}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#000b)}.tag{position:absolute;top:10px;left:10px;background:#090b10cc;border:1px solid #ffffff30;border-radius:5px;padding:5px 7px;font-size:10px;z-index:1}.movie h3{font-size:14px;margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:12px;color:var(--muted)}
+.empty{display:none;color:var(--muted);padding:35px 0}
+.info{margin-top:45px;background:var(--panel);border:1px solid #ffffff12;border-radius:15px;padding:22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}.info p{margin:6px 0 0;color:var(--muted);line-height:1.5}
+footer{padding:25px 5%;border-top:1px solid #ffffff12;color:#818b9b;font-size:12px;line-height:1.6}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.dialog{width:min(520px,100%);background:#151b27;border:1px solid #ffffff20;border-radius:16px;padding:25px;box-shadow:0 20px 80px #000}.dialog h2{margin:0 0 8px}.dialog p{color:#b5becc;line-height:1.6}.close{float:right;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:230px}}
+@media(max-width:700px){header{padding:0 4%;height:64px}nav{display:none}.search{width:45vw}.hero{min-height:400px;padding:55px 6%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.poster{height:245px}main{padding-left:4%;padding-right:4%}.section-head h2{font-size:19px}}
+@media(max-width:380px){.poster{height:205px}.logo{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">CINE<span>MAX</span></div>
+  <nav><a href="#home">Home</a><a href="#movies">Movies</a><a href="#free">Watch free</a></nav>
+  <input class="search" id="search" placeholder="Search movies..." aria-label="Search movies">
+</header>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Your movie night starts here</div>
+    <h1>BIG STORIES.<br>ZERO COST.</h1>
+    <p>Discover movies, explore genres, and find places to stream films legally for free. Your next favorite story is only a click away.</p>
+    <div class="actions">
+      <a class="btn primary" href="#movies">▶ Explore movies</a>
+      <a class="btn secondary" href="#free">Browse free platforms</a>
+    </div>
+  </div>
+</section>
+<main id="movies">
+  <div class="section-head"><h2>Explore movies</h2><small id="count">8 titles</small></div>
+  <div class="filters" id="filters">
+    <button class="chip active" data-filter="All">All</button>
+    <button class="chip" data-filter="Action">Action</button>
+    <button class="chip" data-filter="Adventure">Adventure</button>
+    <button class="chip" data-filter="Comedy">Comedy</button>
+    <button class="chip" data-filter="Drama">Drama</button>
+    <button class="chip" data-filter="Classic">Classic</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">No titles found. Try another search.</div>
+  <section class="info" id="free">
+    <div><strong>Find movies you can watch for free</strong><p>These services offer free, ad-supported or public-domain selections. Availability depends on your location and can change.</p></div>
+    <div class="actions">
+      <a class="btn primary" target="_blank" rel="noopener" href="https://www.tubi.tv/">Tubi ↗</a>
+      <a class="btn secondary" target="_blank" rel="noopener" href="https://pluto.tv/">Pluto TV ↗</a>
+      <a class="btn secondary" target="_blank" rel="noopener" href="https://www.plex.tv/watch-free/">Plex ↗</a>
+    </div>
+  </section>
+</main>
+<footer>CineMax is an independent movie-discovery demo. It does not host or upload films. Always use authorized streaming services and follow their terms. Movie cards below are sample entries for the website design.</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="dialog"><button class="close" id="close" aria-label="Close">×</button><div class="eyebrow">Movie details</div><h2 id="modalTitle"></h2><p id="modalText"></p><a class="btn primary" href="https://www.tubi.tv/" target="_blank" rel="noopener">Check free options ↗</a></div>
+</div>
+<script>
+const movies=[
+ {title:"The Great Adventure",year:"2024",genre:"Adventure",rating:"Adventure",desc:"A sample adventure title used to demonstrate the movie details panel.",img:"https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=80"},
+ {title:"Midnight Chase",year:"2023",genre:"Action",rating:"Action",desc:"A sample action title for this website prototype.",img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80"},
+ {title:"Laugh Out Loud",year:"2022",genre:"Comedy",rating:"Comedy",desc:"A sample comedy title for this website prototype.",img:"https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=700&q=80"},
+ {title:"Beyond the Horizon",year:"2021",genre:"Drama",rating:"Drama",desc:"A sample drama title for this website prototype.",img:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80"},
+ {title:"The Last Voyage",year:"2020",genre:"Adventure",rating:"Adventure",desc:"A sample adventure title for this website prototype.",img:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80"},
+ {title:"City Lights",year:"1931",genre:"Classic",rating:"Classic",desc:"A public-domain-era classic example. Check local rights and authorized availability before streaming.",img:"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=80"},
+ {title:"The Big Mystery",year:"2024",genre:"Drama",rating:"Mystery",desc:"A sample mystery title for this website prototype.",img:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80"},
+ {title:"Fast Track",year:"2023",genre:"Action",rating:"Action",desc:"A sample action title for this website prototype.",img:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=80"}
+];
+let active="All";
+const grid=document.getElementById("grid"),search=document.getElementById("search");
+function render(){
+ const q=search.value.toLowerCase();
+ const shown=movies.filter(m=>(active==="All"||m.genre===active)&&(m.title+" "+m.genre+" "+m.year).toLowerCase().includes(q));
+ grid.innerHTML=shown.map((m)=>`<article class="movie" tabindex="0" data-title="${m.title.replaceAll('"','&quot;')}"><div class="poster"><span class="tag">${m.genre}</span><img src="${m.img}" alt="Decorative movie artwork for ${m.title}" loading="lazy"></div><h3>${m.title}</h3><div class="meta">${m.year} · ${m.genre}</div></article>`).join("");
+ document.getElementById("count").textContent=shown.length+" titles";
+ document.getElementById("empty").style.display=shown.length?"none":"block";
+ document.querySelectorAll(".movie").forEach(card=>{const open=()=>showMovie(movies.find(m=>m.title===card.dataset.title));card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});
+}
+function showMovie(m){if(!m)return;document.getElementById("modalTitle").textContent=m.title+" ("+m.year+")";document.getElementById("modalText").textContent=m.desc+" Use the free-platform links to check whether an authorized stream is available.";document.getElementById("modal").classList.add("show")}
+document.getElementById("close").onclick=()=>document.getElementById("modal").classList.remove("show");
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show")});
+search.addEventListener("input",render);
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()}));
+render();
+</script>
+</body>
+</html>
